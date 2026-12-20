@@ -157,7 +157,7 @@ function makeRouter({ failProviders = [], calls = [] } = {}) {
   assert.equal(out2.filter((c) => c.type === 'text-delta')[0].text, '来自 minimaxcode/DeepSeek-Flash')
   calls.length = 0
   await collect(router.stream({ provider: 'egg', model: 'trae', messages: [] }))
-  assert.deepEqual(calls.map((c) => c.provider + ':' + c.model), ['trae:deepseek-v4.1-flash'])
+  assert.deepEqual(calls.map((c) => c.provider + ':' + c.model), ['trae:deepseek-v4.1-flash-1214'])
   calls.length = 0
   await collect(router.stream({ provider: 'egg', model: 'trae/glm-5.3-flash', messages: [] }))
   assert.deepEqual(calls.map((c) => c.provider + ':' + c.model), ['trae:glm-5.3-flash'])
@@ -269,21 +269,21 @@ function makeRouter({ failProviders = [], calls = [] } = {}) {
   await router.capabilities(true)
   const rows = await router.listModels('egg')
   const modelRows = rows.filter((r) => r.id.includes('/'))
-  // 1 置顶 + 1 自动 + 5 厂家 × 3 = 17 行（SCNET 已停用）
-  assert.equal(rows.length, 17)
-  assert.equal(modelRows.length, 15)
+  // 1 置顶 + 1 自动 + 5 厂家（trae 4 个含 1214，其余 3 个）= 18 行（SCNET 已停用）
+  assert.equal(rows.length, 18)
+  assert.equal(modelRows.length, 16)
   assert.deepEqual(rows.slice(0, 2).map((r) => r.id), ['DeepSeek-V4.1-Flash-1214', 'auto'])
 
   const expected = {
     workbuddy: ['workbuddy/deepseek-v4.1-flash', 'workbuddy/glm-5.3-flash', 'workbuddy/minimax-m3.1-flash'],
     qwenwork: ['qwenwork/deepseek-flash', 'qwenwork/deepseek-v4-pro', 'qwenwork/qwen3.8-flash'],
-    trae: ['trae/deepseek-v4.1-flash', 'trae/glm-5.3-flash', 'trae/qwen3.8-flash'],
+    trae: ['trae/deepseek-v4.1-flash-1214', 'trae/deepseek-v4.1-flash', 'trae/glm-5.3-flash', 'trae/qwen3.8-flash'],
     minimaxcode: ['minimaxcode/DeepSeek-Flash', 'minimaxcode/MiniMax-M3.1-Flash', 'minimaxcode/MiniMax-M3'],
     qoder: ['qoder/dfmodel', 'qoder/qfmodel', 'qoder/gfmodel'],
   }
   assert.deepEqual(modelRows.map((r) => r.id), Object.values(expected).flat())
   // 非精选的宿主模型（Trae 旧 Flash、Qoder mmodel、WorkBuddy hy4std 等）一律不展示
-  for (const hidden of ['trae/DeepSeek-V4-Flash-Official', 'trae/deepseek-v4.1-flash-1214', 'trae/glm-5.2', 'qoder/mmodel', 'qoder/efficient', 'workbuddy/hy4std', 'workbuddy/deepseek-v4-pro', 'qwenwork/pro', 'minimaxcode/MiniMax-M4', 'trae', 'workbuddy', 'qoder', 'scnet/SCNet-Max']) {
+  for (const hidden of ['trae/DeepSeek-V4-Flash-Official', 'trae/glm-5.2', 'qoder/mmodel', 'qoder/efficient', 'workbuddy/hy4std', 'workbuddy/deepseek-v4-pro', 'qwenwork/pro', 'minimaxcode/MiniMax-M4', 'trae', 'workbuddy', 'qoder', 'scnet/SCNet-Max']) {
     assert.equal(rows.some((r) => r.id === hidden), false, `${hidden} 不应出现在模型列表`)
   }
   console.log('✓ 每个厂家恰好 3 个：', Object.entries(expected).map(([k, v]) => k + '(' + v.map((x) => x.split('/')[1]).join(', ') + ')').join(' | '))
@@ -356,11 +356,12 @@ function makeRouter({ failProviders = [], calls = [] } = {}) {
   const def = defaultConfig()
   assert.equal(def.version, 6)
   assert.deepEqual(SOURCE_DEFAULTS.workbuddy.autoModels, ['deepseek-v4.1-flash', 'glm-5.3-flash', 'minimax-m3.1-flash'])
-  assert.deepEqual(SOURCE_DEFAULTS.trae.autoModels, ['deepseek-v4.1-flash', 'glm-5.3-flash', 'qwen3.8-flash'])
+  assert.deepEqual(SOURCE_DEFAULTS.trae.autoModels, ['deepseek-v4.1-flash-1214', 'deepseek-v4.1-flash', 'glm-5.3-flash', 'qwen3.8-flash'])
   assert.deepEqual(SOURCE_DEFAULTS.qoder.autoModels, ['dfmodel', 'qfmodel', 'gfmodel', 'qmodel_38max'])
   assert.deepEqual(SOURCE_DEFAULTS.qwenwork.autoModels, ['deepseek-flash', 'deepseek-v4-pro', 'qwen3.8-flash'])
   assert.deepEqual(SOURCE_DEFAULTS.minimaxcode.autoModels, ['DeepSeek-Flash', 'MiniMax-M3.1-Flash', 'MiniMax-M3'])
-  for (const id of ['workbuddy', 'trae', 'qwenwork', 'minimaxcode']) assert.equal(def.sources[id].autoModels.length, 3, id + ' 应 3 个')
+  for (const id of ['workbuddy', 'qwenwork', 'minimaxcode']) assert.equal(def.sources[id].autoModels.length, 3, id + ' 应 3 个')
+  assert.equal(def.sources.trae.autoModels.length, 4, 'trae 应 4 个（含 deepseek-v4.1-flash-1214）')
   assert.equal(def.sources.qoder.autoModels.length, 4, 'qoder 应 4 个（含 qmodel_38max）')
   assert.equal(def.sources.scnet.enabled, false)
   assert.deepEqual(def.sources.scnet.autoModels, [])

@@ -7,8 +7,8 @@ import { join } from 'node:path'
 import { rm } from 'node:fs/promises'
 
 // 1. Trae 1214 别名已修正为真实可用的 deepseek-v4.1-flash
-assert.equal(resolveNativeAlias('trae', 'DeepSeek-V4.1-Flash-1214'), 'deepseek-v4.1-flash')
-assert.equal(resolveNativeAlias('trae', 'deepseek-v4.1-flash-1214'), 'deepseek-v4.1-flash')
+assert.equal(resolveNativeAlias('trae', 'DeepSeek-V4.1-Flash-1214'), 'deepseek-v4.1-flash-1214')
+assert.equal(resolveNativeAlias('trae', 'deepseek-v4.1-flash-1214'), 'deepseek-v4.1-flash-1214')
 assert.equal(resolveNativeAlias('trae', 'DeepSeek-V4.1-Flash'), 'deepseek-v4.1-flash')
 
 // 2. 北京时间日期键
