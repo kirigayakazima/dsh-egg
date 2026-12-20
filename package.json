@@ -1,0 +1,73 @@
+{
+  "name": "dsh-egg",
+  "displayName": "DSH 免费鸡蛋",
+  "version": "0.1.0",
+  "description": "🥚 免费鸡蛋：把 WorkBuddy、千问办公、Trae CN、MiniMax Code、Qoder 等额度来源聚合进 DeepSeek Harness —— 每厂家 3 个多模态精选模型、思考强度、1M 上下文、失败自动换源与额度读数。",
+  "type": "module",
+  "license": "MIT",
+  "author": "kirigayakazima",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kirigayakazima/dsh-egg.git"
+  },
+  "homepage": "https://github.com/kirigayakazima/dsh-egg#readme",
+  "bugs": {
+    "url": "https://github.com/kirigayakazima/dsh-egg/issues"
+  },
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "aggregator",
+    "router",
+    "multimodal",
+    "reasoning-effort",
+    "workbuddy",
+    "qwenwork",
+    "trae",
+    "minimax",
+    "qoder"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.3.0-rc.1 <0.4.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/dsh-llm": ">=0.3.0-rc.1 <0.4.0-0",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": { "optional": true },
+    "@deepseek-ai/dsh-llm": { "optional": true },
+    "react": { "optional": true }
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

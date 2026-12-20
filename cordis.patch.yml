@@ -1,0 +1,5 @@
+# dsh-egg —— 免费鸡蛋聚合插件。只插入自己的 Loader 行；不改默认模型。
+- insert:
+    - id: dsh-egg
+      name: dsh-egg
+      config: {}

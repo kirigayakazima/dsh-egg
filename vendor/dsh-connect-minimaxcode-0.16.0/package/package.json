@@ -1,0 +1,130 @@
+{
+  "name": "dsh-connect-minimaxcode",
+  "displayName": "DSH Connect MiniMax Code",
+  "description": "把本机已登录的 MiniMax Code 桌面 App 模型接入 DeepSeek Harness：零配置、Anthropic Messages 兼容、动态模型目录，并显示积分余额与到期 — bring MiniMax Code desktop app models into DSH with a dynamic model catalog and a credit balance with expiry details.",
+  "version": "0.16.0",
+  "author": "JeffTsuiCUG",
+  "contributors": [
+    {
+      "name": "JeffTsuiCUG",
+      "url": "https://github.com/JeffTsuiCUG"
+    },
+    {
+      "name": "eghrhegpe",
+      "url": "https://github.com/eghrhegpe"
+    },
+    {
+      "name": "qzz19970504",
+      "url": "https://github.com/qzz19970504"
+    },
+    {
+      "name": "azsora",
+      "url": "https://github.com/azsora"
+    },
+    {
+      "name": "lulunick",
+      "url": "https://github.com/lulunick"
+    },
+    {
+      "name": "raj601822-debug",
+      "url": "https://github.com/raj601822-debug"
+    }
+  ],
+  "license": "MIT",
+  "private": false,
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JeffTsuiCUG/dsh-connect-minimaxcode.git"
+  },
+  "homepage": "https://github.com/JeffTsuiCUG/dsh-connect-minimaxcode#readme",
+  "bugs": {
+    "url": "https://github.com/JeffTsuiCUG/dsh-connect-minimaxcode/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0"
+  },
+  "icon": "./icon.svg",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon.svg": "./icon.svg",
+    "./locale/*": "./locale/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "prepack": "npm run build",
+    "build": "tsdown && tsc -p tsconfig.client.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.client.json",
+    "check": "npm run typecheck && npm run build && npm run test"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "minimax",
+    "minimax-code",
+    "model-provider",
+    "credits",
+    "usage"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.1.0 <5.0.0",
+    "@deepseek-ai/dsh-atomic-write": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-attachment": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-home-paths": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-host-webserver": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-llm-pi-ai": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/dsh-settings": ">=0.2.2-rc.5 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0",
+    "@deepseek-ai/schemastery": ">=3.19.0 <4.0.0",
+    "@earendil-works/pi-ai": ">=1.3.0 <2.0.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": ">=4.1.0 <5.0.0",
+    "@deepseek-ai/schemastery": ">=3.19.0 <4.0.0",
+    "@earendil-works/pi-ai": "^1.3.0",
+    "@types/node": "^22.20.0",
+    "@types/semver": "^7.7.1",
+    "semver": "^7.8.5",
+    "tsdown": "^0.22.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.8"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}
